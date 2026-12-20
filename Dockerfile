@@ -1,13 +1,14 @@
-FROM node:22-alpine AS deps
+FROM node:22.24.0-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci --omit=dev
 
-FROM node:22-alpine
+FROM node:22.24.0-alpine
 ARG GIT_SHA=unknown
 ARG BUILD_DATE=unknown
 ENV NODE_ENV=production
 RUN apk add --no-cache ca-certificates wget \
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
   && addgroup -S app \
   && adduser -S -G app -u 10001 app
 WORKDIR /app
